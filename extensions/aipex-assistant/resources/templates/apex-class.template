@@ -1,0 +1,31 @@
+/**
+ * @description {{DESCRIPTION}}
+ * @author {{AUTHOR}}
+ * @date {{DATE}}
+ */
+public with sharing class {{CLASS_NAME}} {
+
+    // Constants
+    private static final String CLASS_NAME = '{{CLASS_NAME}}';
+
+    // Instance variables
+    {{INSTANCE_VARIABLES}}
+
+    // Constructors
+    public {{CLASS_NAME}}() {
+        // Default constructor
+    }
+
+    {{CONSTRUCTOR_PARAMS}}
+
+    // Public methods
+    {{PUBLIC_METHODS}}
+
+    // Private methods
+    {{PRIVATE_METHODS}}
+
+    /**
+     * @description Exception class for {{CLASS_NAME}}
+     */
+    public class {{CLASS_NAME}}Exception extends Exception {}
+}

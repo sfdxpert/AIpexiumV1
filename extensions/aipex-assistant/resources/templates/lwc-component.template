@@ -1,0 +1,47 @@
+/**
+ * @description {{DESCRIPTION}}
+ * @author {{AUTHOR}}
+ * @date {{DATE}}
+ */
+import { LightningElement, api, track, wire } from 'lwc';
+{{IMPORTS}}
+
+export default class {{COMPONENT_NAME}} extends LightningElement {
+
+    // Public properties
+    {{API_PROPERTIES}}
+
+    // Private properties
+    {{PRIVATE_PROPERTIES}}
+
+    // Tracked properties
+    {{TRACKED_PROPERTIES}}
+
+    // Wired methods/properties
+    {{WIRED_METHODS}}
+
+    // Lifecycle hooks
+    connectedCallback() {
+        // Component initialization
+        {{CONNECTED_CALLBACK_LOGIC}}
+    }
+
+    disconnectedCallback() {
+        // Cleanup logic
+        {{DISCONNECTED_CALLBACK_LOGIC}}
+    }
+
+    renderedCallback() {
+        // DOM manipulation after render
+        {{RENDERED_CALLBACK_LOGIC}}
+    }
+
+    // Event handlers
+    {{EVENT_HANDLERS}}
+
+    // Private methods
+    {{PRIVATE_METHODS}}
+
+    // Getters
+    {{GETTERS}}
+}

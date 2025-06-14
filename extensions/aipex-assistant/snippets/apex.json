@@ -1,0 +1,255 @@
+{
+    "Apex Class with Sharing": {
+        "prefix": "apexclass",
+        "body": [
+            "/**",
+            " * @description ${1:Description}",
+            " * @author ${2:Author}",
+            " * @date ${CURRENT_YEAR}-${CURRENT_MONTH}-${CURRENT_DATE}",
+            " */",
+            "public with sharing class ${3:ClassName} {",
+            "    ",
+            "    // Constants",
+            "    private static final String CLASS_NAME = '${3:ClassName}';",
+            "    ",
+            "    // Constructor",
+            "    public ${3:ClassName}() {",
+            "        ${4:// Constructor logic}",
+            "    }",
+            "    ",
+            "    ${5:// Class methods}",
+            "}"
+        ],
+        "description": "Create a new Apex class with sharing"
+    },
+
+    "Apex Trigger Handler": {
+        "prefix": "triggerhandler",
+        "body": [
+            "/**",
+            " * @description Trigger handler for ${1:SObjectName}",
+            " * @author ${2:Author}",
+            " * @date ${CURRENT_YEAR}-${CURRENT_MONTH}-${CURRENT_DATE}",
+            " */",
+            "public with sharing class ${3:HandlerName} {",
+            "    ",
+            "    // Prevent recursion",
+            "    private static Boolean isFirstRun = true;",
+            "    ",
+            "    public void beforeInsert(List<${1:SObjectName}> newRecords) {",
+            "        ${4:// Before insert logic}",
+            "    }",
+            "    ",
+            "    public void afterInsert(Map<Id, ${1:SObjectName}> newRecordsMap) {",
+            "        ${5:// After insert logic}",
+            "    }",
+            "    ",
+            "    public void beforeUpdate(List<${1:SObjectName}> newRecords, Map<Id, ${1:SObjectName}> oldRecordsMap) {",
+            "        ${6:// Before update logic}",
+            "    }",
+            "    ",
+            "    public void afterUpdate(Map<Id, ${1:SObjectName}> newRecordsMap, Map<Id, ${1:SObjectName}> oldRecordsMap) {",
+            "        ${7:// After update logic}",
+            "    }",
+            "    ",
+            "    public void beforeDelete(Map<Id, ${1:SObjectName}> oldRecordsMap) {",
+            "        ${8:// Before delete logic}",
+            "    }",
+            "    ",
+            "    public void afterDelete(Map<Id, ${1:SObjectName}> oldRecordsMap) {",
+            "        ${9:// After delete logic}",
+            "    }",
+            "    ",
+            "    public void afterUndelete(Map<Id, ${1:SObjectName}> newRecordsMap) {",
+            "        ${10:// After undelete logic}",
+            "    }",
+            "}"
+        ],
+        "description": "Create an Apex trigger handler class"
+    },
+
+    "Test Class": {
+        "prefix": "testclass",
+        "body": [
+            "/**",
+            " * @description Test class for ${1:ClassName}",
+            " * @author ${2:Author}",
+            " * @date ${CURRENT_YEAR}-${CURRENT_MONTH}-${CURRENT_DATE}",
+            " */",
+            "@IsTest",
+            "private class ${3:TestClassName} {",
+            "    ",
+            "    @TestSetup",
+            "    static void setupTestData() {",
+            "        ${4:// Create test data}",
+            "    }",
+            "    ",
+            "    @IsTest",
+            "    static void test${5:MethodName}_Positive() {",
+            "        // Arrange",
+            "        ${6:// Setup test data}",
+            "        ",
+            "        // Act",
+            "        Test.startTest();",
+            "        ${7:// Call method under test}",
+            "        Test.stopTest();",
+            "        ",
+            "        // Assert",
+            "        ${8:// Verify results}",
+            "    }",
+            "    ",
+            "    @IsTest",
+            "    static void test${5:MethodName}_Negative() {",
+            "        // Arrange",
+            "        ${9:// Setup test data for negative scenario}",
+            "        ",
+            "        // Act & Assert",
+            "        Test.startTest();",
+            "        try {",
+            "            ${10:// Call method that should throw exception}",
+            "            Assert.fail('Expected exception was not thrown');",
+            "        } catch (Exception e) {",
+            "            Assert.isTrue(e.getMessage().contains('${11:expected error message}'));",
+            "        }",
+            "        Test.stopTest();",
+            "    }",
+            "}"
+        ],
+        "description": "Create a test class with positive and negative test methods"
+    },
+
+    "Database DML with Error Handling": {
+        "prefix": "dmlsafe",
+        "body": [
+            "try {",
+            "    Database.SaveResult[] results = Database.${1|insert,update,upsert,delete|}(${2:records}, false);",
+            "    ",
+            "    for (Integer i = 0; i < results.size(); i++) {",
+            "        if (!results[i].isSuccess()) {",
+            "            Database.Error[] errors = results[i].getErrors();",
+            "            for (Database.Error error : errors) {",
+            "                System.debug('Error on record ' + i + ': ' + error.getMessage());",
+            "                ${3:// Handle individual record errors}",
+            "            }",
+            "        }",
+            "    }",
+            "} catch (DmlException e) {",
+            "    System.debug('DML Exception: ' + e.getMessage());",
+            "    ${4:// Handle DML exception}",
+            "}"
+        ],
+        "description": "Safe DML operation with error handling"
+    },
+
+    "SOQL with Security": {
+        "prefix": "soqlsec",
+        "body": [
+            "List<${1:SObjectName}> records = [",
+            "    SELECT ${2:fields}",
+            "    FROM ${1:SObjectName}",
+            "    WHERE ${3:condition}",
+            "    WITH SECURITY_ENFORCED",
+            "    ${4|,ORDER BY,LIMIT,|}${5: clause}",
+            "];"
+        ],
+        "description": "SOQL query with security enforced"
+    },
+
+    "Batch Apex Class": {
+        "prefix": "batchapex",
+        "body": [
+            "/**",
+            " * @description ${1:Description}",
+            " * @author ${2:Author}",
+            " * @date ${CURRENT_YEAR}-${CURRENT_MONTH}-${CURRENT_DATE}",
+            " */",
+            "public class ${3:BatchClassName} implements Database.Batchable<SObject> {",
+            "    ",
+            "    // Query scope",
+            "    public Database.QueryLocator start(Database.BatchableContext context) {",
+            "        return Database.getQueryLocator([",
+            "            SELECT ${4:fields}",
+            "            FROM ${5:SObjectName}",
+            "            WHERE ${6:condition}",
+            "        ]);",
+            "    }",
+            "    ",
+            "    // Process batch",
+            "    public void execute(Database.BatchableContext context, List<SObject> scope) {",
+            "        List<${5:SObjectName}> recordsToUpdate = new List<${5:SObjectName}>();",
+            "        ",
+            "        for (SObject record : scope) {",
+            "            ${5:SObjectName} typedRecord = (${5:SObjectName}) record;",
+            "            ${7:// Process record}",
+            "            recordsToUpdate.add(typedRecord);",
+            "        }",
+            "        ",
+            "        if (!recordsToUpdate.isEmpty()) {",
+            "            Database.update(recordsToUpdate, false);",
+            "        }",
+            "    }",
+            "    ",
+            "    // Finish processing",
+            "    public void finish(Database.BatchableContext context) {",
+            "        ${8:// Post-processing logic}",
+            "    }",
+            "}"
+        ],
+        "description": "Create a batch Apex class"
+    },
+
+    "Future Method": {
+        "prefix": "future",
+        "body": [
+            "@future${1|(callout=true)|}",
+            "public static void ${2:methodName}(${3:Set<Id> recordIds}) {",
+            "    try {",
+            "        ${4:// Async processing logic}",
+            "    } catch (Exception e) {",
+            "        System.debug('Future method error: ' + e.getMessage());",
+            "        ${5:// Error handling}",
+            "    }",
+            "}"
+        ],
+        "description": "Create a future method"
+    },
+
+    "Custom Exception": {
+        "prefix": "customexception",
+        "body": [
+            "/**",
+            " * @description Custom exception for ${1:purpose}",
+            " */",
+            "public class ${2:ExceptionName} extends Exception {",
+            "    ",
+            "    public ${2:ExceptionName}(String message) {",
+            "        this(message, null);",
+            "    }",
+            "    ",
+            "    public ${2:ExceptionName}(String message, Exception cause) {",
+            "        super(message, cause);",
+            "    }",
+            "}"
+        ],
+        "description": "Create a custom exception class"
+    },
+
+    "Utility Method with Null Check": {
+        "prefix": "nullcheck",
+        "body": [
+            "if (${1:variable} == null || ${2:collection}.isEmpty()) {",
+            "    ${3:// Handle null/empty case}",
+            "    return ${4:defaultValue};",
+            "}"
+        ],
+        "description": "Null and empty check pattern"
+    },
+
+    "Debug Statement": {
+        "prefix": "debug",
+        "body": [
+            "System.debug('${1:ClassName}.${2:methodName}: ${3:message} = ' + ${4:variable});"
+        ],
+        "description": "System debug statement with class and method context"
+    }
+}

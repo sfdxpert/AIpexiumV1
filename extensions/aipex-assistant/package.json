@@ -1,0 +1,179 @@
+{
+  "name": "aipex-assistant",
+  "displayName": "Aipex Assistant",
+  "description": "AI-powered Salesforce development assistant for Aipexium IDE",
+  "version": "1.0.0",
+  "publisher": "aipexium",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": ["AI", "Salesforce", "Other"],
+  "keywords": ["salesforce", "ai", "apex", "soql", "sfdx", "lightning"],
+  "activationEvents": [
+    "onStartupFinished",
+    "workspaceContains:sfdx-project.json"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "aipex.openChat",
+        "title": "Open Aipex Assistant",
+        "icon": "$(robot)"
+      },
+      {
+        "command": "aipex.generateApex",
+        "title": "Generate Apex Class",
+        "icon": "$(file-code)"
+      },
+      {
+        "command": "aipex.generateLWC",
+        "title": "Generate Lightning Component",
+        "icon": "$(symbol-misc)"
+      },
+      {
+        "command": "aipex.generateTrigger",
+        "title": "Generate Apex Trigger",
+        "icon": "$(gear)"
+      },
+      {
+        "command": "aipex.explainCode",
+        "title": "Explain Selected Code",
+        "icon": "$(info)"
+      },
+      {
+        "command": "aipex.generateTests",
+        "title": "Generate Test Class",
+        "icon": "$(beaker)"
+      },
+      {
+        "command": "aipex.buildSOQL",
+        "title": "Build SOQL Query",
+        "icon": "$(search)"
+      },
+      {
+        "command": "aipex.deployCode",
+        "title": "Deploy with Aipex",
+        "icon": "$(cloud-upload)"
+      },
+      {
+        "command": "aipex.refresh",
+        "title": "Refresh Assistant",
+        "icon": "$(refresh)"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "when": "editorLangId == apex",
+          "command": "aipex.explainCode",
+          "group": "aipex@1"
+        },
+        {
+          "when": "editorLangId == apex",
+          "command": "aipex.generateTests",
+          "group": "aipex@2"
+        }
+      ],
+      "explorer/context": [
+        {
+          "when": "explorerResourceIsFolder",
+          "command": "aipex.generateApex",
+          "group": "aipex@1"
+        },
+        {
+          "when": "explorerResourceIsFolder",
+          "command": "aipex.generateLWC",
+          "group": "aipex@2"
+        },
+        {
+          "when": "explorerResourceIsFolder",
+          "command": "aipex.generateTrigger",
+          "group": "aipex@3"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "aipex.refresh",
+          "when": "view == aipex.chatView",
+          "group": "navigation"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "aipex-assistant",
+          "title": "Aipex Assistant",
+          "icon": "$(robot)"
+        }
+      ]
+    },
+    "views": {
+      "aipex-assistant": [
+        {
+          "id": "aipex.chatView",
+          "name": "AI Chat",
+          "type": "webview",
+          "when": "true"
+        },
+        {
+          "id": "aipex.orgView",
+          "name": "Salesforce Org",
+          "when": "aipex.hasSfdxProject"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Aipex Assistant",
+      "properties": {
+        "aipex.aiProvider": {
+          "type": "string",
+          "default": "openai",
+          "enum": ["openai", "anthropic", "azure"],
+          "description": "AI provider for code generation"
+        },
+        "aipex.apiKey": {
+          "type": "string",
+          "description": "API key for AI provider (stored securely)"
+        },
+        "aipex.autoDetectOrg": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically detect and connect to default Salesforce org"
+        },
+        "aipex.generateTests": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically generate test classes with code"
+        },
+        "aipex.codingStyle": {
+          "type": "string",
+          "default": "enterprise",
+          "enum": ["enterprise", "startup", "minimal"],
+          "description": "Code generation style preference"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.74.0",
+    "@types/node": "16.x",
+    "@typescript-eslint/eslint-plugin": "^5.45.0",
+    "@typescript-eslint/parser": "^5.45.0",
+    "eslint": "^8.28.0",
+    "typescript": "^4.9.4"
+  },
+  "dependencies": {
+    "axios": "^1.6.0",
+    "jsforce": "^1.11.1"
+  }
+}

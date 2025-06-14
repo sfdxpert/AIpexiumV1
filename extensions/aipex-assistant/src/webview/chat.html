@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aipex Assistant</title>
+    <link rel="stylesheet" href="chat.css">
+</head>
+<body>
+    <div class="chat-container">
+        <!-- Header -->
+        <div class="chat-header">
+            <div class="header-content">
+                <div class="header-title">
+                    <span class="header-text">AIPEX ASSISTANT</span>
+                    <div class="org-status-badge" id="orgStatusBadge">
+                        <span class="status-dot" id="orgStatus"></span>
+                        <span class="status-text" id="orgName">Connecting...</span>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="header-btn" id="refreshBtn" title="Refresh">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                            <path d="M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834ZM8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.002 7.002 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.5 5.5 0 0 0 8 2.5Z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Welcome Section -->
+            <div class="welcome-section" id="welcomeSection">
+                <div class="robot-avatar">
+                    <svg width="64" height="64" viewBox="0 0 64 64" fill="currentColor">
+                        <path d="M32 8C24.268 8 18 14.268 18 22v4c-2.21 0-4 1.79-4 4v8c0 2.21 1.79 4 4 4v4c0 7.732 6.268 14 14 14s14-6.268 14-14v-4c2.21 0 4-1.79 4-4v-8c0-2.21-1.79-4-4-4v-4c0-7.732-6.268-14-14-14zm0 4c5.523 0 10 4.477 10 10v20c0 5.523-4.477 10-10 10s-10-4.477-10-10V22c0-5.523 4.477-10 10-10zm-6 16c-1.657 0-3 1.343-3 3s1.343 3 3 3 3-1.343 3-3-1.343-3-3-3zm12 0c-1.657 0-3 1.343-3 3s1.343 3 3 3 3-1.343 3-3-1.343-3-3-3zm-6 8c-2.21 0-4 1.79-4 4h8c0-2.21-1.79-4-4-4z"/>
+                    </svg>
+                </div>
+                <h2 class="welcome-title">What can I do for you?</h2>
+                <p class="welcome-subtitle">I'm your AI-powered Salesforce development assistant</p>
+
+                <!-- Capabilities -->
+                <div class="capabilities">
+                    <div class="capability-item">
+                        <span class="capability-icon">🏗️</span>
+                        <span>Generate Apex classes and triggers</span>
+                    </div>
+                    <div class="capability-item">
+                        <span class="capability-icon">⚡</span>
+                        <span>Create Lightning Web Components</span>
+                    </div>
+                    <div class="capability-item">
+                        <span class="capability-icon">🔍</span>
+                        <span>Build SOQL queries</span>
+                    </div>
+                    <div class="capability-item">
+                        <span class="capability-icon">🚀</span>
+                        <span>Deploy to your Salesforce org</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Messages Area -->
+            <div class="messages-container" id="messagesContainer" style="display: none;">
+                <!-- Dynamic messages will be added here -->
+            </div>
+
+            <!-- Recent Tasks -->
+            <div class="recent-section" id="recentSection" style="display: none;">
+                <div class="section-header">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                        <path d="M1.75 2h12.5c.966 0 1.75.784 1.75 1.75v8.5A1.75 1.75 0 0 1 14.25 14H1.75A1.75 1.75 0 0 1 0 12.25v-8.5C0 2.784.784 2 1.75 2ZM1.5 3.75v8.5c0 .138.112.25.25.25h12.5a.25.25 0 0 0 .25-.25v-8.5a.25.25 0 0 0-.25-.25H1.75a.25.25 0 0 0-.25.25Z"/>
+                    </svg>
+                    <span>RECENT TASKS</span>
+                </div>
+                <div class="recent-tasks" id="recentTasks">
+                    <!-- Recent tasks will be populated here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Input Area -->
+        <div class="input-section">
+            <!-- Quick Actions -->
+            <div class="quick-actions" id="quickActions">
+                <button class="quick-btn" data-action="create-apex">
+                    <span class="btn-icon">📝</span>
+                    <span class="btn-text">Create Apex Class</span>
+                </button>
+                <button class="quick-btn" data-action="create-lwc">
+                    <span class="btn-icon">⚡</span>
+                    <span class="btn-text">Create LWC</span>
+                </button>
+                <button class="quick-btn" data-action="build-soql">
+                    <span class="btn-icon">🔍</span>
+                    <span class="btn-text">Build SOQL</span>
+                </button>
+                <button class="quick-btn" data-action="deploy">
+                    <span class="btn-icon">🚀</span>
+                    <span class="btn-text">Deploy</span>
+                </button>
+            </div>
+
+            <!-- Auto-approve section -->
+            <div class="auto-approve-section">
+                <label class="auto-approve-label">
+                    <span>Auto-approve:</span>
+                    <div class="toggle-group">
+                        <input type="checkbox" id="autoApproveEnabled" checked>
+                        <span class="toggle-option">Enabled</span>
+                        <input type="checkbox" id="autoApproveRead" checked>
+                        <span class="toggle-option">Read</span>
+                        <button class="edit-btn">Edit</button>
+                    </div>
+                </label>
+            </div>
+
+            <!-- Input Container -->
+            <div class="input-container">
+                <div class="input-wrapper">
+                    <textarea
+                        id="messageInput"
+                        placeholder="Type your task here..."
+                        rows="1"
+                    ></textarea>
+                    <button id="sendButton" class="send-btn" disabled>
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                            <path d="M3.5 2L13.5 8 3.5 14v-4l8-2-8-2V2z"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="input-footer">
+                    <span class="input-hint">Type @ for context, / for slash commands & workflows</span>
+                    <div class="input-actions">
+                        <button class="action-btn" title="Add context">@</button>
+                        <button class="action-btn" title="Add file">+</button>
+                        <button class="action-btn" title="Terminal">
+                            <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor">
+                                <path d="M0 2.75C0 1.784.784 1 1.75 1h12.5c.966 0 1.75.784 1.75 1.75v10.5A1.75 1.75 0 0 1 14.25 15H1.75A1.75 1.75 0 0 1 0 13.25Zm1.75-.25a.25.25 0 0 0-.25.25v10.5c0 .138.112.25.25.25h12.5a.25.25 0 0 0 .25-.25V2.75a.25.25 0 0 0-.25-.25Z"/>
+                            </svg>
+                        </button>
+                        <span class="status-text">aipexassistant/main</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Typing Indicator -->
+        <div class="typing-indicator" id="typingIndicator" style="display: none;">
+            <div class="typing-content">
+                <div class="typing-dots">
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                </div>
+                <span class="typing-text">Thinking...</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="chat.js"></script>
+</body>
+</html>
