@@ -1,0 +1,70 @@
+{
+	"nameShort": "Aipexium",
+	"nameLong": "Aipexium IDE",
+	"applicationName": "code-oss",
+	"dataFolderName": ".aipexium",
+	"win32MutexName": "aipexium",
+	"licenseName": "MIT",
+	"licenseUrl": "https://github.com/sfdxpert/AIpexium/blob/main/LICENSE.txt",
+	"serverLicenseUrl": "https://github.com/sfdxpert/AIpexium/blob/main/LICENSE.txt",
+	"serverGreeting": [],
+	"serverLicense": [],
+	"serverLicensePrompt": "",
+	"serverApplicationName": "aipexium-server",
+	"serverDataFolderName": ".aipexium-server",
+	"tunnelApplicationName": "aipexium-tunnel",
+	"win32DirName": "Aipexium",
+	"win32NameVersion": "Aipexium IDE",
+	"win32RegValueName": "Aipexium",
+	"win32x64AppId": "{{A8B7E06-90CA-4237-BCF4-654B95CCEBF8}",
+	"win32arm64AppId": "{{B2BCE434-99D5-48E1-88D3-E2991DF85A92}",
+	"win32x64UserAppId": "{{C37B787D-47B0-49F8-AE24-8559A032BF1D}",
+	"win32arm64UserAppId": "{{4BEBF0C8-G843-4BD4-BADE-FDB816D53E8C}",
+	"win32AppUserModelId": "Aipexium.IDE",
+	"win32ShellNameShort": "&Aipexium",
+	"win32TunnelServiceMutex": "aipexium-tunnelservice",
+	"win32TunnelMutex": "aipexium-tunnel",
+	"darwinBundleIdentifier": "com.aipexium.ide",
+	"darwinProfileUUID": "58938EE9-5845-4AB0-BF90-8F29C22506DD",
+	"darwinProfilePayloadUUID": "DG919CF7-64G4-47D6-B8F2-8FDC09B6F070",
+	"linuxIconName": "aipexium",
+	"licenseFileName": "LICENSE.txt",
+	"reportIssueUrl": "https://github.com/sfdxpert/AIpexium/issues/new",
+	"nodejsRepository": "https://nodejs.org",
+	"urlProtocol": "aipexium",
+	"webviewContentExternalBaseUrlTemplate": "https://{{uuid}}.aipexium-cdn.net/insider/ef65ac1ba57f57f2a3961bfe94aa20481caca4c6/out/vs/workbench/contrib/webview/browser/pre/",
+	"builtInExtensions": [
+		{
+			"name": "ms-vscode.js-debug-companion",
+			"version": "1.1.3",
+			"sha256": "7380a890787452f14b2db7835dfa94de538caf358ebc263f9d46dd68ac52de93",
+			"repo": "https://github.com/microsoft/vscode-js-debug-companion",
+			"metadata": {
+				"id": "99cb0b7f-7354-4278-b8da-6cc79972169d",
+				"publisherId": {
+					"publisherId": "5f5636e7-69ed-4afe-b5d6-8d231fb3d3ee",
+					"publisherName": "ms-vscode",
+					"displayName": "Microsoft",
+					"flags": "verified"
+				},
+				"publisherDisplayName": "Microsoft"
+			}
+		},
+		{
+			"name": "ms-vscode.js-debug",
+			"version": "1.100.1",
+			"sha256": "8c2218df3422d45b95e96d9d28cdc4aa4426a2799aaaedd862d3f60ecab03844",
+			"repo": "https://github.com/microsoft/vscode-js-debug",
+			"metadata": {
+				"id": "25629058-ddac-4e17-abba-74678e126c5d",
+				"publisherId": {
+					"publisherId": "5f5636e7-69ed-4afe-b5d6-8d231fb3d3ee",
+					"publisherName": "ms-vscode",
+					"displayName": "Microsoft",
+					"flags": "verified"
+				},
+				"publisherDisplayName": "Microsoft"
+			}
+		}
+	]
+}
