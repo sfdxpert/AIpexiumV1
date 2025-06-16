@@ -1,8 +1,38 @@
+# Dependencies
 node_modules/
+
+# Build outputs
 out/
 dist/
+lib/
+*.vsix
+
+# Large build artifacts  
 .build/
+build/electron/
+build/.build/
+build/*/node_modules/
+
+# Binaries
 *.exe
 *.dll
-*.log
+*.pak
+*.dat
+*.bin
+*.asar
+*.wasm
+*.node
+
+# Development
 .vscode-test/
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Environment
+.env*
+
+# Salesforce
+.sfdx/

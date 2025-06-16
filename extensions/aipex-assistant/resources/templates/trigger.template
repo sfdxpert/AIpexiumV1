@@ -1,0 +1,34 @@
+/**
+ * @description {{DESCRIPTION}}
+ * @author {{AUTHOR}}
+ * @date {{DATE}}
+ */
+trigger {{TRIGGER_NAME}} on {{SOBJECT_NAME}} ({{TRIGGER_EVENTS}}) {
+
+    // Use trigger handler pattern for better maintainability
+    {{TRIGGER_NAME}}Handler handler = new {{TRIGGER_NAME}}Handler();
+
+    // Before events
+    if (Trigger.isBefore) {
+        if (Trigger.isInsert) {
+            handler.beforeInsert(Trigger.new);
+        } else if (Trigger.isUpdate) {
+            handler.beforeUpdate(Trigger.new, Trigger.oldMap);
+        } else if (Trigger.isDelete) {
+            handler.beforeDelete(Trigger.oldMap);
+        }
+    }
+
+    // After events
+    if (Trigger.isAfter) {
+        if (Trigger.isInsert) {
+            handler.afterInsert(Trigger.newMap);
+        } else if (Trigger.isUpdate) {
+            handler.afterUpdate(Trigger.newMap, Trigger.oldMap);
+        } else if (Trigger.isDelete) {
+            handler.afterDelete(Trigger.oldMap);
+        } else if (Trigger.isUndelete) {
+            handler.afterUndelete(Trigger.newMap);
+        }
+    }
+}

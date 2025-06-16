@@ -1,0 +1,224 @@
+{
+    "Basic SOQL Query": {
+        "prefix": "soql",
+        "body": [
+            "SELECT ${1:Id, Name}",
+            "FROM ${2:Account}",
+            "${3:WHERE ${4:condition}}",
+            "${5:ORDER BY ${6:Name}}",
+            "${7:LIMIT ${8:100}}"
+        ],
+        "description": "Basic SOQL query structure"
+    },
+
+    "SOQL with Security Enforced": {
+        "prefix": "soqlsec",
+        "body": [
+            "SELECT ${1:Id, Name}",
+            "FROM ${2:Account}",
+            "WHERE ${3:condition}",
+            "WITH SECURITY_ENFORCED",
+            "${4:ORDER BY ${5:Name}}",
+            "${6:LIMIT ${7:100}}"
+        ],
+        "description": "SOQL query with security enforced"
+    },
+
+    "Parent-to-Child Query": {
+        "prefix": "soqlchild",
+        "body": [
+            "SELECT ${1:Id, Name},",
+            "    (SELECT ${2:Id, Name}",
+            "     FROM ${3:ChildRelationship__r}",
+            "     ${4:WHERE ${5:condition}})",
+            "FROM ${6:Parent__c}",
+            "${7:WHERE ${8:condition}}"
+        ],
+        "description": "Parent-to-child relationship query"
+    },
+
+    "Child-to-Parent Query": {
+        "prefix": "soqlparent",
+        "body": [
+            "SELECT ${1:Id, Name}, ${2:Parent__r.Name}, ${3:Parent__r.Type}",
+            "FROM ${4:Child__c}",
+            "${5:WHERE ${6:condition}}"
+        ],
+        "description": "Child-to-parent relationship query"
+    },
+
+    "Aggregate Query": {
+        "prefix": "soqlagg",
+        "body": [
+            "SELECT ${1|COUNT(),SUM(),AVG(),MIN(),MAX()|}(${2:field}), ${3:groupByField}",
+            "FROM ${4:SObjectName}",
+            "${5:WHERE ${6:condition}}",
+            "GROUP BY ${3:groupByField}",
+            "${7:HAVING ${8:havingCondition}}",
+            "${9:ORDER BY ${10:orderField}}",
+            "${11:LIMIT ${12:100}}"
+        ],
+        "description": "Aggregate SOQL query with GROUP BY"
+    },
+
+    "Date Literal Query": {
+        "prefix": "soqldate",
+        "body": [
+            "SELECT ${1:Id, Name, CreatedDate}",
+            "FROM ${2:Account}",
+            "WHERE ${3:CreatedDate} ${4|>=,<=,=,!=|} ${5|TODAY,YESTERDAY,LAST_WEEK,THIS_MONTH,LAST_MONTH,THIS_YEAR,LAST_YEAR,LAST_N_DAYS:30,NEXT_N_DAYS:30|}"
+        ],
+        "description": "SOQL query with date literals"
+    },
+
+    "IN Clause Query": {
+        "prefix": "soqlin",
+        "body": [
+            "SELECT ${1:Id, Name}",
+            "FROM ${2:Account}",
+            "WHERE ${3:field} IN ${4|:setVariable,'value1'\\,'value2'\\,'value3'|}"
+        ],
+        "description": "SOQL query with IN clause"
+    },
+
+    "LIKE Clause Query": {
+        "prefix": "soqllike",
+        "body": [
+            "SELECT ${1:Id, Name}",
+            "FROM ${2:Account}",
+            "WHERE ${3:Name} LIKE '${4:%searchTerm%}'"
+        ],
+        "description": "SOQL query with LIKE clause for text search"
+    },
+
+    "NULL Check Query": {
+        "prefix": "soqlnull",
+        "body": [
+            "SELECT ${1:Id, Name}",
+            "FROM ${2:Account}",
+            "WHERE ${3:field} ${4|!=,=|} NULL"
+        ],
+        "description": "SOQL query checking for NULL values"
+    },
+
+    "Multi-Object Query": {
+        "prefix": "soqlunion",
+        "body": [
+            "SELECT ${1:field} FROM ${2:Account}",
+            "UNION ALL",
+            "SELECT ${1:field} FROM ${3:Contact}"
+        ],
+        "description": "SOQL UNION query across multiple objects"
+    },
+
+    "OFFSET Query": {
+        "prefix": "soqloffset",
+        "body": [
+            "SELECT ${1:Id, Name}",
+            "FROM ${2:Account}",
+            "${3:WHERE ${4:condition}}",
+            "ORDER BY ${5:Name}",
+            "LIMIT ${6:20}",
+            "OFFSET ${7:0}"
+        ],
+        "description": "SOQL query with OFFSET for pagination"
+    },
+
+    "FOR UPDATE Query": {
+        "prefix": "soqllock",
+        "body": [
+            "SELECT ${1:Id, Name}",
+            "FROM ${2:Account}",
+            "WHERE ${3:condition}",
+            "FOR UPDATE"
+        ],
+        "description": "SOQL query with FOR UPDATE to lock records"
+    },
+
+    "ALL ROWS Query": {
+        "prefix": "soqlall",
+        "body": [
+            "SELECT ${1:Id, Name}",
+            "FROM ${2:Account}",
+            "WHERE ${3:condition}",
+            "ALL ROWS"
+        ],
+        "description": "SOQL query including deleted records with ALL ROWS"
+    },
+
+    "Dynamic SOQL": {
+        "prefix": "soqldynamic",
+        "body": [
+            "String query = 'SELECT ${1:Id, Name} FROM ${2:Account}';",
+            "${3:query += ' WHERE ${4:condition}';  // Add dynamic conditions}",
+            "List<${2:Account}> records = Database.query(query);"
+        ],
+        "description": "Dynamic SOQL query construction"
+    },
+
+    "SOQL with Bind Variables": {
+        "prefix": "soqlbind",
+        "body": [
+            "String ${1:nameFilter} = '${2:searchValue}';",
+            "Date ${3:dateFilter} = Date.${4:today()};",
+            "List<${5:Account}> records = [",
+            "    SELECT ${6:Id, Name}",
+            "    FROM ${5:Account}",
+            "    WHERE Name LIKE :${1:nameFilter}",
+            "    AND CreatedDate >= :${3:dateFilter}",
+            "];"
+        ],
+        "description": "SOQL query with bind variables"
+    },
+
+    "SOSL Search Query": {
+        "prefix": "sosl",
+        "body": [
+            "List<List<SObject>> searchResults = [",
+            "    FIND '${1:searchTerm}' IN ${2|ALL FIELDS,NAME FIELDS,EMAIL FIELDS,PHONE FIELDS|}",
+            "    RETURNING ${3:Account}(${4:Id, Name}), ${5:Contact}(${6:Id, Name, Email})",
+            "    ${7:LIMIT ${8:100}}",
+            "];"
+        ],
+        "description": "SOSL search query"
+    },
+
+    "Count Query": {
+        "prefix": "soqlcount",
+        "body": [
+            "Integer recordCount = [",
+            "    SELECT COUNT()",
+            "    FROM ${1:Account}",
+            "    ${2:WHERE ${3:condition}}",
+            "];"
+        ],
+        "description": "Count records with SOQL"
+    },
+
+    "TYPEOF Query": {
+        "prefix": "soqltypeof",
+        "body": [
+            "SELECT ${1:Id},",
+            "    TYPEOF ${2:What}",
+            "        WHEN ${3:Account} THEN ${4:Name, Type}",
+            "        WHEN ${5:Opportunity} THEN ${6:Name, StageName}",
+            "        ELSE ${7:Name}",
+            "    END",
+            "FROM ${8:Task}"
+        ],
+        "description": "SOQL TYPEOF query for polymorphic relationships"
+    },
+
+    "Related Object Fields": {
+        "prefix": "soqlrelated",
+        "body": [
+            "SELECT ${1:Id, Name},",
+            "    ${2:Account.Name},",
+            "    ${2:Account.Type},",
+            "    ${2:Account.Owner.Name}",
+            "FROM ${3:Contact}",
+            "${4:WHERE ${5:condition}}"
+        ],
+        "description": "Query with related object fields (up to 5 levels)"
+    }
+}
